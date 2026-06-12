@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 350px;
+      padding: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 13px;
+      background: #1a1a2e;
+      color: #e0e0e0;
+    }
+    h1 {
+      font-size: 16px;
+      margin: 0 0 12px 0;
+      color: #00d4aa;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+    .status.connected {
+      background: #0d3b2e;
+      color: #00d4aa;
+    }
+    .status.disconnected {
+      background: #3b0d0d;
+      color: #ff6b6b;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .status.connected .status-dot { background: #00d4aa; }
+    .status.disconnected .status-dot { background: #ff6b6b; }
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      border-bottom: 1px solid #2a2a4a;
+      font-size: 12px;
+    }
+    .info-label { color: #888; }
+    .info-value { color: #e0e0e0; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .section-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #00d4aa;
+      margin: 12px 0 6px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .log-entry {
+      font-size: 11px;
+      padding: 3px 0;
+      border-bottom: 1px solid #2a2a4a;
+      color: #aaa;
+      font-family: monospace;
+    }
+    .log-entry .time { color: #666; }
+    .log-entry .tool { color: #00d4aa; }
+    .log-entry .error { color: #ff6b6b; }
+    #log-container {
+      max-height: 150px;
+      overflow-y: auto;
+    }
+    button {
+      background: #00d4aa;
+      color: #1a1a2e;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    button:hover { background: #00e6b8; }
+    button.danger { background: #ff6b6b; color: white; }
+    button.danger:hover { background: #ff5252; }
+    .actions { display: flex; gap: 6px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <h1>🤖 AI Browser</h1>
+
+  <div id="status" class="status disconnected">
+    <span class="status-dot"></span>
+    <span id="status-text">Disconnected</span>
+  </div>
+
+  <div class="section-title">Connection</div>
+  <div class="info-row">
+    <span class="info-label">Native Host</span>
+    <span class="info-value" id="native-status">Not connected</span>
+  </div>
+  <div class="info-row">
+    <span class="info-label">Dedicated Tab</span>
+    <span class="info-value" id="tab-status">None</span>
+  </div>
+  <div class="info-row">
+    <span class="info-label">Tab URL</span>
+    <span class="info-value" id="tab-url">-</span>
+  </div>
+
+  <div class="section-title">Activity Log</div>
+  <div id="log-container">
+    <div class="log-entry">Ready</div>
+  </div>
+
+  <div class="actions">
+    <button id="btn-reconnect">Reconnect</button>
+    <button id="btn-clear-log" class="danger">Clear Log</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

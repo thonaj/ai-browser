@@ -1,0 +1,21 @@
+{
+  "name": "ai-browser-native-host",
+  "version": "1.0.0",
+  "description": "Native messaging host for AI Browser Chrome Extension. Bridges MCP protocol to Chrome extension.",
+  "type": "module",
+  "main": "build/index.js",
+  "scripts": {
+    "build": "tsc && node -e \"require('fs').chmodSync('build/index.js', '755')\"",
+    "start": "node build/index.js",
+    "test": "node --experimental-vm-modules build/test-native-messaging.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "uuid": "^11.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.21",
+    "@types/uuid": "^10.0.0",
+    "typescript": "^5.7.0"
+  }
+}
